@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: bookmarked-database
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 150924
+      POSTGRES_DB: bookmarked-db
+    ports:
+      - 5432:5432
+    volumes:
+      - postgres_data:/var/lib/postgresql
+  api:
+    build: .
+    container_name: bookmarked-api
+    restart: always
+    ports:
+      - 3000:3000
+    depends_on:
+      - postgres
+    volumes:
+      - .:/usr/app
+      - /usr/app/node_modules
+    environment:
+      PG_HOST: postgres
+      PG_USER: admin
+      PG_PASS: 150924
+      PG_NAME: bookmarked-db
+      SERVER_PORT: 3000
+      JWT_SECRET: 7fd6f033bacd93f86d0df4cc265b1f06
+
+volumes:
+  postgres_data:
