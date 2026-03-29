@@ -19,4 +19,7 @@ routes.post(
 routes.get("/books", BookController.index);
 routes.delete("/books/:id", BookController.delete);
 
+routes.post("/books/:id", BookController.sendFeedBack);
+routes.get("/books/:id/feedbacks", BookController.showFeedBacks);
+
 export default routes;

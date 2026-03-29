@@ -35,6 +35,32 @@ class BookController {
       return response.status(404).json({ error: error.message });
     }
   }
+
+  async sendFeedBack(req, res) {
+    const userId = req.userId;
+    const bookId = req.params.id;
+    const feedBackData = req.body;
+
+    const feedBack = await BookService.postFeedBack(
+      userId,
+      bookId,
+      feedBackData,
+    );
+
+    return res.status(201).json(feedBack);
+    try {
+    } catch (error) {
+      return res.status(404).json({ error: error.message });
+    }
+  }
+
+  async showFeedBacks(req, res) {
+    const bookId = req.params.id;
+
+    const feedBacks = await BookService.showFeedBacks(bookId);
+
+    return res.status(200).json(feedBacks);
+  }
 }
 
 export default new BookController();

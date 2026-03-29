@@ -11,6 +11,19 @@ services:
       - 5432:5432
     volumes:
       - postgres_data:/var/lib/postgresql
+
+  mongodb:
+    image: mongo:latest
+    container_name: bookmarked-mongo
+    restart: always
+    ports:
+      - 27017:27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: 150924
+    volumes:
+      - mongo_data:/data/db
+
   api:
     build: .
     container_name: bookmarked-api
@@ -19,6 +32,7 @@ services:
       - 3000:3000
     depends_on:
       - postgres
+      - mongodb
     volumes:
       - .:/usr/app
       - /usr/app/node_modules
@@ -29,6 +43,8 @@ services:
       PG_NAME: bookmarked-db
       SERVER_PORT: 3000
       JWT_SECRET: 7fd6f033bacd93f86d0df4cc265b1f06
+      MONGO_URL: mongodb://admin:150924@mongodb:27017/bookmarked-mongo?authSource=admin
 
 volumes:
   postgres_data:
+  mongo_data:

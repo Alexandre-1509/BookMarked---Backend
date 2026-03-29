@@ -1,5 +1,5 @@
 import { BookRepository } from "../repositories/BookRepository.js";
-
+import FeedBack from "../schemas/FeedBack.js";
 class BookService {
   async registerBook(data, filename) {
     const bookAlreadyRegistered = await BookRepository.FindBookByTitle(
@@ -35,6 +35,25 @@ class BookService {
     book.destroy();
 
     return book;
+  }
+
+  async postFeedBack(userId, bookId, feedBackData) {
+    const feedBack = {
+      feedbacks: {
+        bookId: bookId,
+        userId: userId,
+        ...feedBackData,
+      },
+    };
+
+    const feedBackResponse = await FeedBack.create(feedBack);
+
+    return feedBackResponse;
+  }
+
+  async showFeedBacks(bookId) {
+    const feedBacks = await FeedBack.find({ "feedbacks.bookId": bookId });
+    return feedBacks;
   }
 }
 
